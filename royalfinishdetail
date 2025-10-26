@@ -1,0 +1,499 @@
+import { useMemo, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Separator } from "@/components/ui/separator";
+import { Shield, Sparkles, Clock, Star, MapPin, Phone, Mail, Check, Gauge, ArrowRight } from "lucide-react";
+
+const gold = "#D4AF37"; // brand gold
+const BRAND = {
+  name: "Royal Finish Detailing",
+  phone: "0466 588 635",
+  email: "royalfinishdetailau@gmail.com",
+  abn: "31 517 491 841",
+  area: "Sydney‑wide",
+};
+
+// Optional: paste your data URI here later to show your crest in the header
+const LOGO_DATA_URI = ""; // data:image/png;base64,....
+
+function BrandMark() {
+  if (LOGO_DATA_URI) {
+    return (
+      <div className="h-10 w-[220px] overflow-hidden rounded-lg ring-1 ring-neutral-800 bg-black">
+        <img src={LOGO_DATA_URI} alt={`${BRAND.name} logo`} className="h-full w-full object-cover object-top" />
+      </div>
+    );
+  }
+  // Fallback wordmark
+  return (
+    <div className="flex items-center gap-3 select-none">
+      <div className="size-9 rounded-2xl grid place-items-center" style={{ backgroundColor: gold }}>
+        <Sparkles className="size-5 text-neutral-900" />
+      </div>
+      <div className="leading-tight">
+        <p className="font-semibold tracking-tight">{BRAND.name}</p>
+        <p className="text-xs text-neutral-400 -mt-0.5">Premium Mobile Car Care</p>
+      </div>
+    </div>
+  );
+}
+
+export default function RoyalFinishSite() {
+  const [sent, setSent] = useState(false);
+  const year = new Date().getFullYear();
+
+  const jsonLd = useMemo(() => ({
+    "@context": "https://schema.org",
+    "@type": "AutoDetailing",
+    name: BRAND.name,
+    areaServed: "Sydney, NSW",
+    telephone: "+61 466 588 635",
+    email: BRAND.email,
+    openingHours: ["Mo-Fr 08:00-18:00", "Sa 08:00-16:00"],
+    url: "https://royalfinish.example",
+    priceRange: "$$$",
+    serviceType: ["Exterior wash", "Interior detailing", "Paint correction"],
+  }), []);
+
+  return (
+    <div className="min-h-screen bg-neutral-950 text-neutral-100">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+
+      {/* Header */}
+      <header className="sticky top-0 z-50 bg-neutral-950/80 backdrop-blur border-b border-neutral-800">
+        <div className="mx-auto max-w-7xl h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+          <a href="#home" className="group"><BrandMark /></a>
+          <nav className="hidden md:flex items-center gap-6 text-sm">
+            <a href="#services" className="text-neutral-300 hover:text-neutral-100">Services</a>
+            <a href="#packages" className="text-neutral-300 hover:text-neutral-100">Packages</a>
+            <a href="#process" className="text-neutral-300 hover:text-neutral-100">Process</a>
+            <a href="#reviews" className="text-neutral-300 hover:text-neutral-100">Reviews</a>
+            <a href="#faqs" className="text-neutral-300 hover:text-neutral-100">FAQs</a>
+            <a href="#contact" className="text-neutral-300 hover:text-neutral-100">Contact</a>
+          </nav>
+          <Button asChild className="rounded-2xl hidden sm:inline-flex text-neutral-900" style={{ backgroundColor: gold }}>
+            <a href="#contact">Book Now</a>
+          </Button>
+        </div>
+      </header>
+
+      {/* Hero (no photos) */}
+      <section id="home" className="relative overflow-hidden">
+        <div className="absolute inset-0" style={{ background: `radial-gradient(800px 400px at 100% 0%, ${gold}20, transparent)` }} />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 grid lg:grid-cols-2 gap-10 items-center">
+          <div>
+            <span className="inline-flex items-center gap-2 rounded-full border border-neutral-800 bg-neutral-900/70 px-3 py-1 text-xs text-neutral-300">
+              {BRAND.area} • Mobile • Insured
+            </span>
+            <h1 className="mt-4 text-4xl sm:text-5xl font-extrabold tracking-tight">
+              Elevate your finish.
+              <span className="block text-neutral-400">Black & gold standard.</span>
+            </h1>
+            <p className="mt-4 text-neutral-300 max-w-prose">
+              Studio‑grade products, paint‑safe methods, and obsessive attention to detail—delivered to your driveway.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Button asChild size="lg" className="rounded-2xl text-neutral-900" style={{ backgroundColor: gold }}>
+                <a href="#packages">View Packages</a>
+              </Button>
+              <Button variant="outline" asChild size="lg" className="rounded-2xl border-neutral-700 text-neutral-100">
+                <a href="#contact">Get a Quote</a>
+              </Button>
+            </div>
+            <ul className="mt-6 grid sm:grid-cols-2 gap-3 text-sm text-neutral-300">
+              {[
+                { icon: <Shield className="size-4" />, text: "Fully insured, paint‑safe" },
+                { icon: <Clock className="size-4" />, text: "On‑time mobile service" },
+                { icon: <Gauge className="size-4" />, text: "Showroom‑grade results" },
+                { icon: <Sparkles className="size-4" />, text: "Premium products only" },
+              ].map((f, i) => (
+                <li key={i} className="flex items-center gap-2">
+                  <span className="grid place-items-center size-6 rounded-full text-neutral-900" style={{ backgroundColor: gold }}>
+                    <Check className="size-4" />
+                  </span>
+                  <span className="flex items-center gap-2">{f.icon}{f.text}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Trust bar */}
+      <section className="border-y border-neutral-800 bg-neutral-900/50">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 flex flex-wrap items-center gap-4 justify-between text-neutral-300 text-sm">
+          <span className="flex items-center gap-2"><Shield className="size-4" /> Fully Insured</span>
+          <span className="flex items-center gap-2"><Sparkles className="size-4" /> Studio‑grade products</span>
+          <span className="flex items-center gap-2"><Clock className="size-4" /> Flexible scheduling</span>
+          <span className="flex items-center gap-2"><Gauge className="size-4" /> Showroom results</span>
+        </div>
+      </section>
+
+      {/* Services (text only, no images) */}
+      <section id="services" className="py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-bold tracking-tight">Detailing services</h2>
+          <p className="mt-2 text-neutral-300 max-w-prose">Tailored care for daily drivers, garaged toys, and everything in between — {BRAND.area}.</p>
+          <div className="mt-8 grid md:grid-cols-3 gap-6">
+            {[
+              { title: "Exterior Care", desc: "Snow‑foam prewash, two‑bucket hand wash, wheel & tyre cleanse, streak‑free glass, premium towel dry." },
+              { title: "Interior Refresh", desc: "Deep vacuum, plastics & trims cleaned and dressed, fabrics/leather cleaned, high‑touch areas sanitised." },
+              { title: "Gloss Enhancement", desc: "Decontam attention and hand glaze/sealant to boost depth and slickness (non‑ceramic)." },
+            ].map((s, i) => (
+              <Card key={i} className="rounded-3xl overflow-hidden border-neutral-800 bg-neutral-900/60">
+                <CardHeader>
+                  <CardTitle className="text-xl">{s.title}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-neutral-300 text-sm">{s.desc}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Packages */}
+      <section id="packages" className="py-16 border-y border-neutral-800 bg-neutral-900/50">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-bold tracking-tight">Packages & pricing</h2>
+          <p className="mt-2 text-neutral-300 max-w-prose">Transparent pricing. SUVs/4x4s may vary. No steam cleaning. No ceramic coatings (sealant add‑on available).</p>
+
+          <div className="mt-8 grid md:grid-cols-2 lg:grid-cols-2 gap-6">
+            {/* Exterior Only */}
+            <Card className="rounded-3xl">
+              <CardHeader>
+                <CardTitle className="flex items-baseline gap-2 justify-between">
+                  <span>Exterior Only</span>
+                  <span className="text-neutral-400 text-base font-medium">From $125</span>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-xs uppercase tracking-wider text-neutral-400 mb-2">Includes</p>
+                <ul className="space-y-2 text-sm text-neutral-300">
+                  {[
+                    "Snow‑foam prewash & gentle two‑bucket hand wash",
+                    "Wheel faces & tyres cleaned; tyres dressed",
+                    "Door jambs wiped; exterior glass crystal‑clear",
+                    "Premium towel dry and final gloss check",
+                  ].map((pt, idx) => (
+                    <li key={idx} className="flex items-center gap-2"><Check className="size-4" style={{ color: gold }} /> {pt}</li>
+                  ))}
+                </ul>
+                <p className="mt-4 text-xs uppercase tracking-wider text-neutral-400">Result</p>
+                <p className="mt-1 text-sm text-neutral-200">A pristine, streak‑free exterior with deep gloss and revived tyres—ready for the driveway or photos.</p>
+                <Button className="w-full mt-4 rounded-2xl text-neutral-900" style={{ backgroundColor: gold }}>Book Exterior</Button>
+              </CardContent>
+            </Card>
+
+            {/* Royal Interior Reset */}
+            <Card className="rounded-3xl ring-2" style={{ borderColor: "transparent", boxShadow: "none", outline: "none", ringColor: gold }}>
+              <CardHeader>
+                <CardTitle className="flex items-baseline gap-2 justify-between">
+                  <span>Royal Interior Reset</span>
+                  <span className="text-neutral-400 text-base font-medium">From $249</span>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-xs uppercase tracking-wider text-neutral-400 mb-2">Includes</p>
+                <ul className="space-y-2 text-sm text-neutral-300">
+                  {[
+                    "Deep vacuum (seats, carpets, mats, boot)",
+                    "Fabric & carpet shampoo with targeted stain attention",
+                    "Leather or fabric seats cleaned; plastics & trims dressed",
+                    "High‑touch areas sanitised; vents & crevices detailed",
+                    "Interior glass & mirrors crystal‑clear",
+                  ].map((pt, idx) => (
+                    <li key={idx} className="flex items-center gap-2"><Check className="size-4" style={{ color: gold }} /> {pt}</li>
+                  ))}
+                </ul>
+                <p className="mt-4 text-xs uppercase tracking-wider text-neutral-400">Result</p>
+                <p className="mt-1 text-sm text-neutral-200">A fresh, allergen‑reduced cabin with rich textures, dressed plastics, and that clean, showroom feel.</p>
+                <Button className="w-full mt-4 rounded-2xl text-neutral-900" style={{ backgroundColor: gold }}>Book Interior Reset</Button>
+              </CardContent>
+            </Card>
+
+            {/* Essential Detail */}
+            <Card className="rounded-3xl">
+              <CardHeader>
+                <CardTitle className="flex items-baseline gap-2 justify-between">
+                  <span>Essential Detail</span>
+                  <span className="text-neutral-400 text-base font-medium">From $165</span>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-xs uppercase tracking-wider text-neutral-400 mb-2">Includes</p>
+                <ul className="space-y-2 text-sm text-neutral-300">
+                  {[
+                    "Snow‑foam prewash & two‑bucket hand wash",
+                    "Wheels, tyres & arches cleaned; tyres dressed",
+                    "Door jambs & fuel flap wiped",
+                    "Interior vacuum (seats, mats, boot)",
+                    "Interior plastics & trims wiped and lightly dressed",
+                    "Inside & outside glass, mirrors streak‑free",
+                    "Final inspection & towel dry",
+                  ].map((pt, idx) => (
+                    <li key={idx} className="flex items-center gap-2"><Check className="size-4" style={{ color: gold }} /> {pt}</li>
+                  ))}
+                </ul>
+                <p className="mt-4 text-xs uppercase tracking-wider text-neutral-400">Result</p>
+                <p className="mt-1 text-sm text-neutral-200">A balanced refresh inside and out—clean, glossy paint and a tidy cabin that feels new again.</p>
+                <Button className="w-full mt-4 rounded-2xl text-neutral-900" style={{ backgroundColor: gold }}>Book Essential</Button>
+              </CardContent>
+            </Card>
+
+            {/* Full Detail */}
+            <Card className="rounded-3xl">
+              <CardHeader>
+                <CardTitle className="flex items-baseline gap-2 justify-between">
+                  <span>Full Detail</span>
+                  <span className="text-neutral-400 text-base font-medium">From $340</span>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-xs uppercase tracking-wider text-neutral-400 mb-2">Includes</p>
+                <ul className="space-y-2 text-sm text-neutral-300">
+                  {[
+                    "Everything in Essential Detail",
+                    "Tar spot attention & iron‑safe decontam where needed (no full clay)",
+                    "Hand‑applied gloss enhancer & sealant (non‑ceramic)",
+                    "Interior plastics thoroughly cleaned & dressed",
+                    "Fabric shampoo & extraction or leather cleanse & condition",
+                    "Air vents, cup holders & crevices detailed",
+                    "Final presentation: tyres & trims revived, aftercare tips",
+                  ].map((pt, idx) => (
+                    <li key={idx} className="flex items-center gap-2"><Check className="size-4" style={{ color: gold }} /> {pt}</li>
+                  ))}
+                </ul>
+                <p className="mt-4 text-xs uppercase tracking-wider text-neutral-400">Result</p>
+                <p className="mt-1 text-sm text-neutral-200">The full showroom moment—high‑gloss paint, revived tyres and trims, and a deep‑cleaned cabin that feels factory‑fresh.</p>
+                <Button className="w-full mt-4 rounded-2xl text-neutral-900" style={{ backgroundColor: gold }}>Book Full Detail</Button>
+              </CardContent>
+            </Card>
+          </div>
+
+          <div className="mt-6 text-sm text-neutral-400">Looking for more gloss or protection? Add a <span className="font-medium" style={{ color: gold }}>3‑month Ceramic Sealant ($49)</span> or <span className="font-medium" style={{ color: gold }}>Clay bar ($99)</span> during booking. Engine bay detail ($75) available.</div>
+        </div>
+      </section>
+
+      {/* Process */}
+      <section id="process" className="py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-bold tracking-tight">Our process</h2>
+          <div className="mt-8 grid md:grid-cols-4 gap-6 text-sm">
+            {[
+              ["Decontaminate","Wheels, pre‑wash, snow‑foam, two‑bucket wash"],
+              ["Correct","Paint inspection, refine gloss as needed"],
+              ["Protect","Sealant options; interior dressings"],
+              ["Present","Final check, tyres & trims revived, care tips"],
+            ].map(([t, d], i)=> (
+              <div key={i} className="p-5 rounded-2xl border border-neutral-800 bg-neutral-900/60">
+                <div className="size-9 rounded-full grid place-items-center text-neutral-900" style={{ backgroundColor: gold }}>
+                  {i+1}
+                </div>
+                <h3 className="mt-3 font-semibold">{t as string}</h3>
+                <p className="mt-1 text-neutral-300">{d as string}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Reviews (text only) */}
+      <section id="reviews" className="py-16 border-y border-neutral-800 bg-neutral-900/50">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between gap-4">
+            <h2 className="text-3xl font-bold tracking-tight">Five‑star results</h2>
+            <div className="hidden md:flex items-center gap-1 text-yellow-400">
+              {Array.from({ length: 5 }).map((_, i) => <Star key={i} className="size-5 fill-current" />)}
+            </div>
+          </div>
+          <div className="mt-8 grid md:grid-cols-3 gap-6">
+            {[
+              { name: "Sam K.", quote: "Paint looks new again. Unreal gloss.", sub: "Tesla Model 3" },
+              { name: "Mia R.", quote: "On‑time, professional, and meticulous.", sub: "Audi Q5" },
+              { name: "Daniel C.", quote: "Worth every dollar. Booking the Full again.", sub: "BMW M140i" },
+            ].map((r, i) => (
+              <Card key={i} className="rounded-3xl bg-neutral-900/60 border-neutral-800">
+                <CardContent className="pt-6">
+                  <div className="flex items-center gap-1 text-yellow-400 mb-3">
+                    {Array.from({ length: 5 }).map((_, s) => (
+                      <Star key={s} className="size-4 fill-current" />
+                    ))}
+                  </div>
+                  <p className="text-neutral-200">“{r.quote}”</p>
+                  <p className="mt-3 text-sm text-neutral-400">— {r.name} • {r.sub}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQs */}
+      <section id="faqs" className="py-16">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-bold tracking-tight">FAQs</h2>
+          <Accordion type="single" collapsible className="mt-6">
+            <AccordionItem value="1">
+              <AccordionTrigger>How long does a detail take?</AccordionTrigger>
+              <AccordionContent>Exterior Only ~1–1.5 hrs; Essential ~1–2 hrs; Royal Interior Reset ~2–3 hrs; Full ~3–5 hrs depending on size and condition.</AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="2">
+              <AccordionTrigger>Do you need power or water?</AccordionTrigger>
+              <AccordionContent>We carry pro‑grade gear. Access to power/water helps in some cases; we’ll confirm at booking.</AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="3">
+              <AccordionTrigger>Do you offer steaming or ceramic coating?</AccordionTrigger>
+              <AccordionContent>No steam cleaning and no full ceramic coatings at this time. A 3‑month ceramic sealant is available as an add‑on.</AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="4">
+              <AccordionTrigger>What about bad weather?</AccordionTrigger>
+              <AccordionContent>We can reschedule or perform work under cover. Sealant application requires dry conditions.</AccordionContent>
+            </AccordionItem>
+          </Accordion>
+        </div>
+      </section>
+
+      {/* Contact (white form for visibility) */}
+      <section id="contact" className="py-16 border-t border-neutral-800">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-5 gap-8 items-start">
+            <div className="lg:col-span-2">
+              <h2 className="text-3xl font-bold tracking-tight">Get a quote</h2>
+              <p className="mt-2 text-neutral-300">Tell us your car, location, and preferred time. We’ll reply with availability and pricing.</p>
+              <div className="mt-6 space-y-3 text-sm text-neutral-300">
+                <p className="flex items-center gap-2"><Phone className="size-4" /> {BRAND.phone}</p>
+                <p className="flex items-center gap-2"><Mail className="size-4" /> {BRAND.email}</p>
+                <p className="flex items-center gap-2"><MapPin className="size-4" /> {BRAND.area}</p>
+                <p className="flex items-center gap-2"><Clock className="size-4" /> Mon–Fri 8am–6pm • Sat 8am–4pm</p>
+              </div>
+            </div>
+
+            <Card className="lg:col-span-3 rounded-3xl bg-white border-neutral-300">
+              <CardHeader>
+                <CardTitle className="text-black">Quick enquiry</CardTitle>
+              </CardHeader>
+              <CardContent>
+                {sent ? (
+                  <div className="p-6 rounded-2xl border text-green-700 border-green-200 bg-green-50">
+                    Thanks! Your message has been captured locally for demo. Replace with your form action.
+                  </div>
+                ) : (
+                  <form
+                    className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-black"
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      setSent(true);
+                    }}
+                  >
+                    <input type="text" name="company" className="hidden" tabIndex={-1} autoComplete="off" />
+
+                    <div className="sm:col-span-2">
+                      <label className="text-xs uppercase tracking-wider text-black">Package</label>
+                      <select name="package" className="mt-1 w-full rounded-xl bg-white border border-neutral-400 px-3 py-2 text-sm text-black">
+                        <option>Exterior Only — From $125</option>
+                        <option>Royal Interior Reset — From $249</option>
+                        <option>Essential Detail — From $165</option>
+                        <option>Full Detail — From $340</option>
+                      </select>
+                    </div>
+
+                    <fieldset className="sm:col-span-2">
+                      <legend className="text-xs uppercase tracking-wider text-black">Add-ons</legend>
+                      <div className="mt-2 grid sm:grid-cols-2 gap-2 text-sm">
+                        {[
+                          { label: "Pet hair removal", price: "$49" },
+                          { label: "Clay bar treatment", price: "$99" },
+                          { label: "Engine bay detail", price: "$75" },
+                          { label: "3-month Ceramic Sealant", price: "$49" },
+                        ].map((a, i) => (
+                          <label key={i} className="flex items-center gap-2 rounded-xl border border-neutral-400 bg-white px-3 py-2 text-black">
+                            <input type="checkbox" className="accent-[#D4AF37]" />
+                            <span className="flex-1">{a.label}</span>
+                            <span className="font-medium" style={{ color: gold }}>{a.price}</span>
+                          </label>
+                        ))}
+                      </div>
+                    </fieldset>
+
+                    <Input placeholder="Full name" required className="text-black bg-white border-neutral-400 placeholder-neutral-500 focus-visible:ring-1 focus-visible:ring-[#D4AF37]" />
+                    <Input placeholder="Email" type="email" required className="text-black bg-white border-neutral-400 placeholder-neutral-500 focus-visible:ring-1 focus-visible:ring-[#D4AF37]" />
+                    <Input placeholder="Phone" defaultValue={BRAND.phone} className="text-black bg-white border-neutral-400 placeholder-neutral-500 focus-visible:ring-1 focus-visible:ring-[#D4AF37]" />
+                    <Input placeholder="Suburb" className="text-black bg-white border-neutral-400 placeholder-neutral-500 focus-visible:ring-1 focus-visible:ring-[#D4AF37]" />
+                    <Input placeholder="Car make & model" className="sm:col-span-2 text-black bg-white border-neutral-400 placeholder-neutral-500 focus-visible:ring-1 focus-visible:ring-[#D4AF37]" />
+                    <Textarea placeholder="What do you need? (e.g., Essential or Full + any add‑ons)" className="sm:col-span-2 text-black bg-white border-neutral-400 placeholder-neutral-500 focus-visible:ring-1 focus-visible:ring-[#D4AF37]" rows={5} />
+                    <Button type="submit" className="rounded-2xl sm:col-span-2 text-white" style={{ backgroundColor: gold }}>
+                      Send enquiry
+                    </Button>
+                  </form>
+                )}
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Sticky CTA */}
+      <div className="fixed bottom-4 inset-x-4 md:inset-x-auto md:right-6 z-40">
+        <div className="mx-auto max-w-md md:max-w-none md:w-[360px] p-3 rounded-2xl border border-neutral-800 bg-neutral-900/80 backdrop-blur flex items-center justify-between">
+          <div className="text-sm">
+            <div className="font-semibold">Ready for a royal shine?</div>
+            <div className="text-neutral-400">Get your tailored quote in minutes.</div>
+          </div>
+          <Button asChild className="rounded-xl text-neutral-900" style={{ backgroundColor: gold }}>
+            <a href="#contact" className="flex items-center gap-1">Book <ArrowRight className="size-4" /></a>
+          </Button>
+        </div>
+      </div>
+
+      {/* Footer */}
+      <footer className="py-12 border-t border-neutral-800 bg-neutral-950">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-4 gap-8">
+            <div>
+              <BrandMark />
+              <p className="mt-3 text-sm text-neutral-400">Premium mobile detailing across Sydney. Black & gold standard.</p>
+            </div>
+            <div>
+              <h4 className="font-semibold">Services</h4>
+              <ul className="mt-3 space-y-2 text-sm text-neutral-300">
+                <li>Exterior Care</li>
+                <li>Interior Refresh</li>
+                <li>Gloss Enhancement</li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold">Company</h4>
+              <ul className="mt-3 space-y-2 text-sm text-neutral-300">
+                <li><a href="#faqs" className="hover:underline">FAQs</a></li>
+                <li><a href="#contact" className="hover:underline">Contact</a></li>
+                <li>ABN {BRAND.abn}</li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold">Hours</h4>
+              <ul className="mt-3 space-y-2 text-sm text-neutral-300">
+                <li>Mon–Fri 8am–6pm</li>
+                <li>Sat 8am–4pm</li>
+                <li>Sun by appointment</li>
+              </ul>
+            </div>
+          </div>
+          <Separator className="my-6 bg-neutral-800" />
+          <div className="flex flex-col sm:flex-row items-center justify-between text-sm text-neutral-500 gap-3">
+            <p>© {year} {BRAND.name}. All rights reserved.</p>
+            <div className="flex items-center gap-3">
+              <a href="#services" className="hover:text-neutral-300">Services</a>
+              <a href="#packages" className="hover:text-neutral-300">Packages</a>
+              <a href="#contact" className="hover:text-neutral-300">Contact</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
